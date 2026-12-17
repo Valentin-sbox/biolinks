@@ -3,717 +3,1777 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Valentinhere1</title>
-<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="shortcut icon" href="/favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<link rel="manifest" href="/site.webmanifest" />
-<meta name="description" content="Web developer · Escritor · ArtWorks">
+<title>Valentinhere1 — Portafolio · Ilustración, novela y web</title>
+<link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="shortcut icon" href="favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="manifest" href="site.webmanifest" />
+<meta name="description" content="Portafolio de Valentinhere1: ilustraciones originales, proyectos (novela La Aventura antes del caos, Krikuri) y enlaces a redes.">
+<meta name="theme-color" content="#ececea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
+/* ═══════════════════════════════════════════════════════════════
+   estilo bien estiloso :d
+   ═══════════════════════════════════════════════════════════════ */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --radius: 12px;
-  --bg: #0a0a0a;
-  --surface: #111111;
-  --surface-2: #1a1a1a;
-  --border: #222222;
-  --border-hover: #333333;
-  --text: #f5f5f5;
-  --text-2: #888888;
-  --text-3: #555555;
-  --accent: #8b5cf6;
+  --paper: #ececea;
+  --paper-2: #e4e4e1;
+  --card: #f5f5f3;
+  --ink: #151517;
+  --muted: #6c6c68;
+  --faint: #9a9a95;
+  --line: rgba(21, 21, 23, .14);
+  --line-strong: rgba(21, 21, 23, .34);
+  --accent: #a02e3b;
+  --accent-soft: #f0d9d5;
+  --pastel: #f2b5b0;
+  --caution: #efcd55;
+  --r-lg: 12px;
+  --r-sm: 8px;
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pad: clamp(20px, 4.5vw, 64px);
+  --ease: cubic-bezier(.22, .61, .36, 1);
 }
 
-html, body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+section[id], main[id] { scroll-margin-top: 72px; }
+
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  scroll-behavior: smooth;
+  overflow-x: hidden;
 }
+
+/* Textura de papel muy suave */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: .5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection { background: var(--ink); color: var(--paper); }
 
 a { color: inherit; text-decoration: none; }
-button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.app {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 32px 24px;
-  min-height: 100vh;
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--pad); }
+
+.star { width: 12px; height: 12px; fill: currentColor; flex-shrink: 0; }
+.star.sm { width: 8px; height: 8px; }
+.star.lg { width: 18px; height: 18px; }
+
+/* ---------- Barra superior (solo los 3 botones de sección) ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(236, 236, 234, .86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
 }
-
-.main {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  min-width: 0;
-}
-
-.profile {
+.topbar-in {
   display: flex;
   align-items: center;
-  gap: 16px;
-  position: relative;
+  justify-content: center;
+  gap: 20px;
+  height: 66px;
 }
-.avatar {
-  width: 72px; height: 72px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
+.topnav { display: flex; align-items: center; gap: clamp(18px, 3vw, 40px); }
+.topnav a {
+  position: relative;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color .2s;
+}
+.topnav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -6px;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s var(--ease);
+}
+.topnav a:hover { color: var(--ink); }
+.topnav a:hover::after { transform: scaleX(1); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
   overflow: hidden;
-  flex-shrink: 0;
+  padding: clamp(58px, 9vw, 118px) 0 clamp(34px, 5vw, 56px);
+  border-bottom: 1px solid var(--line);
 }
-.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.profile-info { flex: 1; min-width: 0; }
-.profile-name {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.3px;
-  margin-bottom: 4px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.hero-ghost {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(170px, 33vw, 500px);
+  line-height: .8;
+  letter-spacing: -.05em;
+  color: #f6f6f4;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
 }
-.profile-bio { font-size: 14px; color: var(--text-2); }
-
-/* Acciones en la misma fila del Perfil (PC / Tablet) */
-.profile-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-}
-
-.nav-icon-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-2);
-  transition: all 0.15s;
-}
-.nav-icon-btn:hover, .nav-icon-btn.active {
-  background: var(--surface-2);
-  color: var(--text);
-  border-color: var(--border-hover);
-}
-.nav-icon-btn svg { width: 18px; height: 18px; }
-
-.lang-btn {
-  font-size: 12px;
-  font-weight: 700;
-  padding: 0 10px;
-  height: 38px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-2);
-  transition: all 0.15s;
-}
-.lang-btn:hover {
-  background: var(--surface-2);
-  color: var(--text);
-  border-color: var(--border-hover);
-}
-
-/* Botón y Menú Desplegable flotante en Mobile */
-.profile-actions-dropdown {
-  display: none;
-  position: relative;
-}
-
-.more-btn {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text-2);
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.more-btn:hover, .more-btn.active {
-  background: var(--surface-2);
-  color: var(--text);
-  border-color: var(--border-hover);
-}
-.more-btn svg { width: 20px; height: 20px; }
-
-.more-menu {
+.hero-wrap { position: relative; z-index: 1; }
+.hero-rail {
   display: none;
   position: absolute;
-  right: 0;
-  top: 100%;
-  margin-top: 8px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-  z-index: 1000;
-  min-width: 180px;
-  padding: 6px 0;
+  left: calc(var(--pad) * -1 + 2px);
+  top: 0;
+  bottom: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--faint);
 }
-.more-menu.active {
-  display: block;
+.hero-rail span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 10px;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+}
+.hero-rail .star { color: var(--muted); }
+@media (min-width: 1120px) {
+  .hero-rail { display: flex; }
 }
 
-.more-item {
+.overline {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.overline .star { color: var(--accent); }
+
+.hero-title {
+  margin: clamp(22px, 3vw, 38px) 0 clamp(18px, 2.5vw, 30px);
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(44px, 12.4vw, 182px);
+  line-height: .84;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+.hero-title .one {
+  display: inline-block;
+  margin-left: .03em;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: .62em;
+  line-height: 1;
+  letter-spacing: 0;
+  -webkit-text-stroke: .04em var(--ink);
+  paint-order: stroke fill;
+  vertical-align: .04em;
+}
+
+.hero-roles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(20px, 2.6vw, 30px);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.hero-roles .sep { width: 7px; height: 7px; fill: var(--accent); }
+
+.hero-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: end;
+  margin-top: clamp(28px, 4vw, 46px);
+}
+.hero-desc {
+  max-width: 48ch;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 22px;
+  border-left: 1px solid var(--line-strong);
+}
+.hero-meta div {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 14px;
-  color: var(--text-2);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 500;
-  transition: background 0.15s, color 0.15s;
-  width: 100%;
-  text-align: left;
-}
-.more-item:hover, .more-item.active {
-  background: var(--surface-2);
-  color: var(--text);
-}
-.more-item svg {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-
-.menu-divider {
-  height: 1px;
-  background: var(--border);
-  margin: 4px 0;
-}
-
-.flag {
-  position: relative;
-  cursor: pointer;
-  font-size: 18px;
-  line-height: 1;
-}
-
-.flag::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  bottom: 130%;
-  left: 50%;
-  transform: translateX(-50%) translateY(4px);
-  background: var(--surface-2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 6px 10px;
-  border-radius: 8px;
   font-size: 11px;
   font-weight: 500;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s, transform 0.2s;
-  z-index: 10;
-}
-
-.flag::before {
-  content: '';
-  position: absolute;
-  bottom: 130%;
-  left: 50%;
-  transform: translateX(-50%) translateY(4px);
-  border: 5px solid transparent;
-  border-top-color: var(--surface-2);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s, transform 0.2s;
-  z-index: 10;
-}
-
-.flag:hover::after,
-.flag:hover::before,
-.flag:focus::after,
-.flag:focus::before,
-.flag.active::after,
-.flag.active::before {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-.section-title {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1.2px;
+  letter-spacing: .16em;
   text-transform: uppercase;
-  color: var(--text-3);
-  margin-bottom: 12px;
+  color: var(--muted);
+}
+.hero-meta .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+.hero-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: clamp(40px, 6vw, 74px);
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.hero-foot .scroll { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.hero-foot .scroll svg { width: 12px; height: 12px; animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+
+/* ---------- Secciones ---------- */
+.section {
+  position: relative;
+  padding: clamp(62px, 8.5vw, 116px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: clamp(30px, 4.5vw, 56px);
+}
+.sec-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sec-label .num { color: var(--accent); font-weight: 600; }
+.sec-label .star { color: var(--accent); width: 9px; height: 9px; }
+.sec-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(38px, 5.2vw, 72px);
+  line-height: .98;
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+.sec-note {
+  padding-bottom: 8px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--faint);
+  text-align: right;
 }
 
-.links {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+/* ---------- Proyectos (carrusel) ---------- */
+.proj-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(16px, 2.4vw, 28px);
 }
-.link {
+.proj-bar .sec-label { margin-bottom: 0; }
+.proj-track {
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.proj-track::-webkit-scrollbar { display: none; }
+.proj-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+.proj-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: clamp(30px, 4.5vw, 56px);
+}
+
+/* ---------- Novela ---------- */
+.novel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: clamp(28px, 5vw, 76px);
+  align-items: start;
+}
+.novel-copy { padding-top: clamp(4px, 2vw, 22px); }
+.novel-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.novel-desc {
+  max-width: 54ch;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+.novel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  margin-bottom: 14px;
+}
+/* Mini badge de aviso: Tapas cierra */
+.mini-badge {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 7px 12px;
+  border-radius: var(--r-sm);
+  background: var(--pastel);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: clamp(34px, 4.6vw, 52px);
+}
+.use-note { margin: clamp(22px, 3vw, 34px) 0 0; }
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.status i {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #c98a1e;
+  box-shadow: 0 0 0 3px rgba(201, 138, 30, .18);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 26px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: var(--r-sm);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  transition: background .25s, color .25s, border-color .25s, transform .25s var(--ease);
+}
+.btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.8; transition: transform .25s var(--ease); }
+.btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:hover svg { transform: translate(2px, -2px); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.btn.ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+.novel-bar {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  transition: all 0.15s;
+  margin-bottom: 16px;
 }
-.link:hover { border-color: var(--border-hover); background: var(--surface-2); }
-.link-icon {
-  width: 36px; height: 36px;
-  border-radius: 10px;
+.novel-sub {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.novel-sub::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.car-nav { display: flex; gap: 6px; flex-shrink: 0; }
+.car-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  transition: background .2s, color .2s, border-color .2s, opacity .2s;
+}
+.car-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.car-btn:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.car-btn:disabled { opacity: .3; cursor: default; }
+.carousel-track {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 24px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 2px;
+  margin: -2px;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-track .card {
+  flex: 0 0 calc(50% - clamp(14px, 2vw, 24px) / 2);
+  scroll-snap-align: start;
+}
+
+/* ---------- Próximamente: Krikuri (cinta de precaución) ---------- */
+.soon {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+  overflow: hidden;
+  min-height: clamp(300px, 38vw, 460px);
+  padding: clamp(48px, 7vw, 80px) 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
 }
-.link-icon img { width: 18px; height: 18px; display: block; }
-.link-info { flex: 1; min-width: 0; }
-.link-title { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
-.link-url {
-  font-size: 11px;
-  color: var(--text-3);
+.soon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(45deg, rgba(21, 21, 23, .04) 0 2px, transparent 2px 16px);
+  pointer-events: none;
+}
+.soon-big {
+  position: relative;
+  z-index: 2;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(30px, 6.4vw, 84px);
+  line-height: 1;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink);
+  padding: 10px 18px;
+  border-radius: var(--r-sm);
+  background: var(--card);
+}
+.tape {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  z-index: 1;
+  display: flex;
+  padding: 6px 0;
+  background: repeating-linear-gradient(135deg, var(--ink) 0 8px, var(--caution) 8px 18px);
+  box-shadow: 0 12px 30px -20px rgba(0, 0, 0, .6);
+  pointer-events: none;
+  user-select: none;
+}
+.tape span {
+  display: block;
+  width: 100%;
+  padding: 5px 0;
+  overflow: hidden;
+  background: var(--caution);
+  color: var(--ink);
+  font-size: clamp(12px, 1.7vw, 20px);
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: center;
+}
+.tape-a { top: 24%; transform: rotate(-6.5deg); }
+.tape-b { top: 70%; transform: rotate(5deg); }
+
+/* ---------- Tarjetas de obra ---------- */
+.card { display: block; min-width: 0; }
+.card-frame { position: relative; }
+.card-media {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  text-align: left;
+  transition: border-color .3s, box-shadow .4s var(--ease), transform .4s var(--ease);
+}
+.card-media img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-sm);
+  transition: transform .8s var(--ease), filter .5s;
+}
+.card-frame:hover .card-media { border-color: var(--line-strong); box-shadow: 0 18px 40px -26px rgba(21, 21, 23, .45); }
+.card-frame:hover .card-media img { transform: scale(1.025); }
+
+.card-zoom {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translate(-50%, 8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  background: rgba(236, 236, 234, .94);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s, transform .35s var(--ease);
+  white-space: nowrap;
+}
+.card-zoom svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+.card-frame:hover .card-zoom, .card-media:focus-visible .card-zoom { opacity: 1; transform: translate(-50%, 0); }
+
+/* Botones sobre la tarjeta: publicar + descargar */
+.card-tools {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+}
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  background: rgba(236, 236, 234, .92);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background .2s, color .2s, border-color .2s, transform .25s var(--ease);
+}
+.tool-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tool-btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); transform: translateY(1px); }
+
+@media (hover: none) {
+  .card-zoom { display: none; }
+}
+
+/* Portada principal dentro de la sección proyectos */
+.novel-cover .card-media { padding: 10px; }
+
+/* ---------- Muro de ilustraciones (estilo Pinterest) ---------- */
+.masonry { columns: 3; column-gap: clamp(14px, 1.8vw, 22px); }
+.masonry .card {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  margin-bottom: clamp(14px, 1.8vw, 22px);
+}
+
+/* ---------- Enlaces ---------- */
+.links-list { border-top: 1px solid var(--line); }
+.link-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto 34px;
+  align-items: center;
+  gap: clamp(12px, 2.4vw, 28px);
+  padding: clamp(20px, 2.6vw, 30px) 4px;
+  border-bottom: 1px solid var(--line);
+  transition: background .3s, padding .35s var(--ease);
+}
+.link-row:hover, .link-row:focus-visible { background: rgba(21, 21, 23, .035); padding-left: 18px; padding-right: 12px; }
+.link-num {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  color: var(--accent);
+}
+.link-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  min-width: 0;
+}
+.link-name strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(27px, 3.4vw, 46px);
+  line-height: 1;
+  letter-spacing: -.01em;
+}
+.link-desc {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.link-handle {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: .02em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 280px;
+  transition: color .25s;
 }
-
-.link[href*="github.com"] .link-icon {
-  background: #ffffff;
-  border-color: #ffffff;
+.link-row:hover .link-handle { color: var(--ink); }
+.link-arrow {
+  justify-self: end;
+  width: 22px;
+  height: 22px;
+  stroke: var(--ink);
+  fill: none;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .35s var(--ease), stroke .25s;
 }
+.link-row:hover .link-arrow { transform: translate(4px, -4px); stroke: var(--accent); }
 
-/* Destacado plano 2D para Pixiv */
-.link[href*="pixiv.net"] {
-  border: 2px solid #0091ea;
+/* ---------- Footer ---------- */
+.footer { padding: clamp(34px, 4vw, 48px) 0; }
+.footer-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
+.footer-brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--serif); font-size: 20px; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.footer-brand .star { color: var(--accent); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.footer-links a { transition: color .2s; }
+.footer-links a:hover { color: var(--ink); }
 
-.discord-bar {
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 14px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  transition: all 0.15s;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-2);
+  background: rgba(13, 13, 14, .95);
+  color: #f1f1ee;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .28s ease, visibility .28s;
 }
-.discord-bar:hover { border-color: var(--border-hover); background: var(--surface-2); color: var(--text); }
-.discord-bar img { width: 20px; height: 20px; display: block; }
+.lightbox.open { opacity: 1; visibility: visible; }
+.lb-stage {
+  max-width: min(1180px, calc(100vw - 132px));
+  max-height: calc(100vh - 132px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: var(--r-lg);
+}
+.lb-stage img {
+  max-width: 100%;
+  max-height: calc(100vh - 152px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--r-sm);
+  opacity: 0;
+  transform: scale(.985);
+  transition: opacity .35s ease, transform .45s var(--ease);
+}
+.lb-stage img.ready { opacity: 1; transform: none; }
+.lb-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px clamp(16px, 3vw, 34px);
+  z-index: 3;
+}
+.lb-count { font-size: 11px; font-weight: 500; letter-spacing: .22em; color: rgba(241, 241, 238, .7); }
+.lb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(255, 255, 255, .24);
+  color: #f1f1ee;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.lb-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.lb-btn:hover { background: #f1f1ee; color: #151517; border-color: #f1f1ee; }
 
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+.lb-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(255, 255, 255, .22);
+  color: #f1f1ee;
+  background: rgba(13, 13, 14, .35);
+  transition: background .2s, color .2s, border-color .2s;
+}
+.lb-nav svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.lb-nav:hover { background: #f1f1ee; color: #151517; border-color: #f1f1ee; }
+.lb-nav.prev { left: clamp(10px, 2.4vw, 30px); }
+.lb-nav.next { right: clamp(10px, 2.4vw, 30px); }
+
+.lb-bottom {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 16px;
+  padding: 16px clamp(16px, 3vw, 34px) 20px;
+  z-index: 3;
+  background: linear-gradient(to top, rgba(13, 13, 14, .85), rgba(13, 13, 14, 0));
 }
-.project-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  transition: all 0.15s;
-}
-.project-card:hover { border-color: var(--border-hover); background: var(--surface-2); }
-.project-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 8px;
-}
-.project-title { font-size: 15px; font-weight: 700; color: var(--text); }
-.project-desc { font-size: 13px; color: var(--text-2); line-height: 1.4; margin-bottom: 12px; }
-.project-tag {
-  display: inline-block;
-  font-size: 10px;
+.lb-info { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; min-width: 0; }
+.lb-idx { font-size: 10.5px; font-weight: 600; letter-spacing: .14em; color: #d98a95; }
+.lb-title { font-family: var(--serif); font-size: clamp(19px, 2.2vw, 26px); font-weight: 500; line-height: 1.15; }
+.lb-meta { font-size: 10px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: rgba(241, 241, 238, .55); white-space: nowrap; }
+.lb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex-shrink: 0; }
+.lb-dl {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: #f1f1ee;
+  color: #151517;
+  font-size: 10.5px;
   font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 6px;
+  letter-spacing: .18em;
   text-transform: uppercase;
-  width: fit-content;
+  transition: background .2s, color .2s, border-color .2s;
 }
-.project-tag.activo {
-  color: #10b981;
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  background: rgba(16, 185, 129, 0.08);
-}
-.project-tag.paused, .project-tag.Paused {
-  color: #f59e0b;
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  background: rgba(245, 158, 11, 0.08);
-}
-.project-tag.finalizado {
-  color: #3b82f6;
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  background: rgba(59, 130, 246, 0.08);
-}
+.lb-dl svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lb-dl:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lb-dl.ghost { background: transparent; color: #f1f1ee; border-color: rgba(255, 255, 255, .3); }
+.lb-dl.ghost:hover { background: #f1f1ee; border-color: #f1f1ee; color: #151517; }
 
-@media (max-width: 780px) {
-  .app {
-    padding: 24px 16px;
-  }
-  
-  .profile-actions { display: none; }
-  .profile-actions-dropdown { display: block; }
-
-  .links { grid-template-columns: repeat(2, 1fr); }
-  .projects-grid { grid-template-columns: repeat(1, 1fr); }
-  
-  .link {
-    flex-direction: column;
-    gap: 6px;
-    padding: 12px 8px;
-    text-align: center;
-  }
-  .link-icon { width: 40px; height: 40px; }
-  .link-icon img { width: 20px; height: 20px; }
-  .link-info { width: 100%; }
-  .link-title { font-size: 11px; }
-  .link-url { display: none; }
-  .avatar { width: 60px; height: 60px; }
-  .profile-name { font-size: 19px; }
+/* ---------- Modal de publicación ---------- */
+.post-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(13, 13, 14, .6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s;
 }
+.post-modal.open { opacity: 1; visibility: visible; }
+.pm-card {
+  width: min(440px, 100%);
+  padding: clamp(20px, 3vw, 30px);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .5);
+  transform: translateY(10px);
+  transition: transform .3s var(--ease);
+}
+.post-modal.open .pm-card { transform: none; }
+.pm-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.pm-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.pm-kicker .star { width: 9px; height: 9px; }
+.pm-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(24px, 3.4vw, 32px);
+  line-height: 1.08;
+  letter-spacing: -.01em;
+}
+.pm-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  transition: background .2s, color .2s, border-color .2s;
+}
+.pm-close svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; }
+.pm-close:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.pm-links { border-top: 1px solid var(--line); }
+.pm-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 2px;
+  border-bottom: 1px solid var(--line);
+  transition: background .25s, padding .3s var(--ease);
+}
+.pm-link:hover, .pm-link:focus-visible { background: rgba(21, 21, 23, .04); padding-left: 12px; padding-right: 8px; }
+.pm-net { font-family: var(--serif); font-size: 24px; font-weight: 500; line-height: 1; }
+.pm-label { margin-left: auto; font-size: 9.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+.pm-label.orig { color: var(--accent); font-weight: 600; }
+.pm-arrow { width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease), stroke .25s; flex-shrink: 0; }
+.pm-link:hover .pm-arrow { transform: translate(3px, -3px); stroke: var(--accent); }
+.pm-note { margin-top: 14px; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
 
-@media (max-width: 400px) {
-  .app { padding: 20px 12px; }
-  .link { padding: 10px 6px; }
-  .link-icon { width: 36px; height: 36px; }
-  .link-icon img { width: 18px; height: 18px; }
+/* ---------- Reveal al hacer scroll ---------- */
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .8s ease, transform .8s var(--ease);
+}
+.reveal-ready .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .hero-body { grid-template-columns: 1fr; gap: 26px; align-items: start; }
+  .hero-meta { padding-left: 16px; }
+  .novel-grid { grid-template-columns: 1fr; }
+  .novel-cover { max-width: 420px; }
+  .link-row { grid-template-columns: 38px minmax(0, 1fr) 28px; }
+  .link-handle { display: none; }
+}
+@media (max-width: 900px) {
+  .masonry { columns: 2; }
+}
+@media (max-width: 600px) {
+  .topbar-in { height: 58px; }
+  .topnav { gap: 20px; }
+  .topnav a { font-size: 10px; letter-spacing: .14em; }
+  .sec-note { text-align: left; }
+  .novel-cover { max-width: none; }
+  .card-zoom { display: none; }
+  .carousel-track .card { flex-basis: 82%; }
+  .masonry { column-gap: 10px; }
+  .masonry .card { margin-bottom: 10px; }
+  .soon { min-height: 270px; padding: 46px 12px; }
+  .tape span { font-size: 11px; letter-spacing: .16em; }
+  .tool-btn { width: 33px; height: 33px; border-radius: var(--r-sm); }
+  .card-tools { top: 10px; right: 10px; gap: 4px; }
+  .lb-stage { max-width: calc(100vw - 24px); max-height: calc(100vh - 206px); }
+  .lb-stage img { max-height: calc(100vh - 222px); }
+  .lb-nav { width: 38px; height: 38px; }
+  .lb-nav.prev { left: 6px; }
+  .lb-nav.next { right: 6px; }
+  .lb-bottom { flex-direction: column; align-items: flex-start; gap: 12px; padding-bottom: 16px; }
+  .lb-dl { height: 38px; padding: 0 14px; }
+  .footer-in { flex-direction: column; align-items: flex-start; }
+  .pm-link { flex-wrap: wrap; }
+  .pm-label { margin-left: 0; }
+  .pm-arrow { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal-ready .reveal { opacity: 1; transform: none; }
 }
 </style>
 </head>
 <body>
 
-<div class="page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 0c.55 6.9 4.55 10.9 12 12-7.45 1.1-11.45 5.1-12 12-.55-6.9-4.55-10.9-12-12C7.45 10.9 11.45 6.9 12 0z"/></symbol>
+  <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="ic-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="ic-down" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></symbol>
+  <symbol id="ic-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></symbol>
+  <symbol id="ic-chev" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
 
-  <div class="app content">
+<!-- ═══════════════════════════════════════════════════════════
+     BARRA SUPERIOR 
+     ═══════════════════════════════════════════════════════════ -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <nav class="topnav" aria-label="Principal">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#ilustraciones">Ilustraciones</a>
+      <a href="#enlaces">Enlaces</a>
+    </nav>
+  </div>
+</header>
 
-    <main class="main">
+<main id="top">
 
-      <!-- Sección Perfil Fija (visible en Inicio y Proyectos) -->
-      <section id="inicio" class="profile">
-        <div class="avatar">
-          <img src="favicon.svg" alt="Valentinhere1" id="avatar">
+  <!-- ═══════════════════════════════════════════════════════════
+       HERO — editá los textos libremente
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-ghost" aria-hidden="true">Portfolio</div>
+    <div class="wrap hero-wrap">
+      <div class="hero-rail" aria-hidden="true">
+        <svg class="star sm"><use href="#ic-star"/></svg>
+        <span>Ilustración · Novela · Web</span>
+        <svg class="star sm"><use href="#ic-star"/></svg>
+        <span>Argentina</span>
+        <svg class="star sm"><use href="#ic-star"/></svg>
+      </div>
+
+      <div class="overline">
+        <svg class="star" aria-hidden="true"><use href="#ic-star"/></svg>
+        <span>Portafolio — Archivo 2021—2026</span>
+      </div>
+
+      <h1 class="hero-title">Valentinhere<span class="one">1</span></h1>
+
+      <p class="hero-roles">
+        <span>Ilustración</span>
+        <svg class="sep" aria-hidden="true"><use href="#ic-star"/></svg>
+        <span>Novela</span>
+        <svg class="sep" aria-hidden="true"><use href="#ic-star"/></svg>
+        <span>Desarrollo web</span>
+      </p>
+
+      <div class="hero-body">
+        <p class="hero-desc">
+          Dibujo personajes, escribo historias y hago webs. Este es mi archivo: ilustraciones originales, el arte de mi novela «La Aventura antes del caos» y los lugares donde publico de vez en cuando.
+        </p>
+        <div class="hero-meta">
+          <div><span class="dot"></span><span>Argentina · UTC−3</span></div>
+          <div><span class="dot"></span><span>10 obras en archivo</span></div>
+          <div><span class="dot"></span><span>Descarga libre ✦ uso personal</span></div>
         </div>
-        <div class="profile-info">
-          <div class="profile-name">
-            <span id="name">Valentinhere1</span>
-            <span class="flag" data-tooltip="El mejor país del mundo">🇦🇷</span>
-          </div>
-          <div class="profile-bio" id="bio" data-i18n="bio">Web developer · Escritor · ArtWorks</div>
-        </div>
+      </div>
 
-        <!-- Acciones en línea para PC -->
-        <div class="profile-actions">
-          <button class="nav-icon-btn active" id="btn-home" data-section="main" title="Inicio">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          </button>
-          <button class="nav-icon-btn" id="btn-projects" data-section="projects" title="Proyectos">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 8 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></svg>
-          </button>
-          <a class="nav-icon-btn" href="https://github.com/Valentin-sbox/biolinks/" target="_blank" rel="noopener noreferrer" title="GitHub Repo">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-          </a>
-          <button class="lang-btn" id="lang-btn">EN</button>
-        </div>
-
-        <!-- Botón único y Menú desplegable flotante para Mobile -->
-        <div class="profile-actions-dropdown">
-          <button class="more-btn" id="more-btn" title="Menú">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
-          </button>
-          <div class="more-menu" id="more-menu">
-            <button class="more-item active" data-section="main">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-              <span data-i18n="nav.inicio">Inicio</span>
-            </button>
-            <button class="more-item" data-section="projects">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 8 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></svg>
-              <span data-i18n="nav.proyectos">Proyectos</span>
-            </button>
-            <div class="menu-divider"></div>
-            <a class="more-item" href="https://github.com/Valentin-sbox/biolinks/" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              <span>GitHub Repo</span>
-            </a>
-            <button class="more-item" id="mobile-lang-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              <span id="mobile-lang-label">Idioma: EN</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Vista de Inicio (Sobre mí, Redes, Discord) -->
-      <div id="main-content" style="display: flex; flex-direction: column; gap: 32px;">
-        <section id="sobre-mi">
-          <div class="section-title" data-i18n="section.sobre">Sobre mí</div>
-          <p style="font-size:14px; color:var(--text-2); line-height:1.6;" data-i18n="sobre.texto">
-            Hago webs con PHP, JS y CSS. Cuando no estoy programando, escribo historias y dibujo lo que se me ocurre.
-          </p>
-        </section>
-
-        <section id="redes">
-          <div class="section-title" data-i18n="section.redes">Redes sociales</div>
-          <div class="links" id="links"></div>
-        </section>
-
-        <a class="discord-bar" href="https://discord.gg/zpsDCzq3h4" target="_blank" rel="noopener noreferrer">
-          <img src="https://cdn.simpleicons.org/discord" alt="Discord">
-          <span data-i18n="discord.texto">Unite a mi Discord</span>
+      <div class="hero-foot">
+        <span>Ilustración ✦ Escritura ✦ Código</span>
+        <a class="scroll" href="#proyectos">
+          <span>Desliza</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m0 0-5-5m5 5 5-5"/></svg>
         </a>
       </div>
+    </div>
+  </section>
 
-      <!-- Vista de Proyectos -->
-      <div id="projects-content" style="display: none; flex-direction: column; gap: 24px;">
-        <div class="section-title" data-i18n="nav.proyectos">Mis proyectos</div>
-        <div class="projects-grid" id="projects-grid"></div>
+  <!-- ═══════════════════════════════════════════════════════════
+       01 · PROYECTOS (carrusel)
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="section" id="proyectos">
+    <div class="wrap">
+      <div class="proj-bar reveal">
+        <div class="sec-label">
+          <span class="num">01</span>
+          <svg class="star" aria-hidden="true"><use href="#ic-star"/></svg>
+          <span>Proyectos</span>
+        </div>
+        <div class="car-nav">
+          <button class="car-btn" id="proj-prev" type="button" aria-label="Proyecto anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-chev"/></svg>
+          </button>
+          <button class="car-btn" id="proj-next" type="button" aria-label="Proyecto siguiente">
+            <svg viewBox="0 0 24 24" style="transform:rotate(180deg)" aria-hidden="true"><use href="#ic-chev"/></svg>
+          </button>
+        </div>
       </div>
 
-    </main>
+      <!-- ═══ CARRUSEL DE PROYECTOS ═══
+         
+           <article class="proj-slide"> ... </article> entero
+   -->
+      <div class="proj-track" id="proj-track">
 
+        <!-- ▼▼▼ PROYECTO 1 · La Aventura antes del caos (novela) ▼▼▼ -->
+        <article class="proj-slide">
+          <div class="proj-head reveal">
+            <h2 class="sec-title">La Aventura antes del caos</h2>
+            <span class="sec-note">Novela web · Tapas</span>
+          </div>
+
+          <div class="novel-grid">
+            <div class="novel-cover reveal" id="novel-cover"></div>
+
+            <div class="novel-copy reveal">
+              <div class="novel-kicker">
+                <svg class="star sm" aria-hidden="true"><use href="#ic-star"/></svg>
+                <span>Historia original</span>
+              </div>
+              <p class="novel-desc">
+                En un universo creado por Origen, un dios omnipotente que anhelaba algo que nunca podría tener, nuestra protagonista nace de ese anhelo en un mundo envuelto en caos. Una historia de fantasía sobre lo que somos capaces de hacer por un deseo imposible.
+              </p>
+
+              <div class="novel-actions">
+                <a class="btn" href="https://tapas.io/series/La-Aventura-antes-del-caos/info" target="_blank" rel="noopener noreferrer">
+                  <span>Leer en Tapas</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-arrow"/></svg>
+                </a>
+                <span class="status"><i></i><span>Pausada</span></span>
+              </div>
+
+              <!-- TAPAS CIERRA · mini badge de aviso. -->
+              <p class="mini-badge">Tapas cierra el 31 de marzo de 2027 :( <br/> buscare otro lugar donde resubir en un futuro proximo.</p>
+
+              <div class="novel-bar">
+                <div class="novel-sub"><span>Arte y conceptos de la novela</span></div>
+                <div class="car-nav">
+                  <button class="car-btn" id="car-prev" type="button" aria-label="Anterior">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-chev"/></svg>
+                  </button>
+                  <button class="car-btn" id="car-next" type="button" aria-label="Siguiente">
+                    <svg viewBox="0 0 24 24" style="transform:rotate(180deg)" aria-hidden="true"><use href="#ic-chev"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="carousel-track" id="novel-strip"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ▼▼▼ PROYECTO 2 · ##### (próximamente) ▼▼▼ -->
+        <article class="proj-slide">
+          <div class="proj-head reveal">
+            <h2 class="sec-title">Ojito Eh! no spoilers :)</h2>
+            <span class="sec-note">Próximo proyecto</span>
+          </div>
+
+          <!-- Placeholder "Próximamente"
+               -->
+          <div class="soon reveal">
+            <div class="tape tape-a" aria-hidden="true"><span>PRÓXIMAMENTE ✦ PRÓXIMAMENTE ✦ PRÓXIMAMENTE ✦ PRÓXIMAMENTE ✦ PRÓXIMAMENTE ✦ PRÓXIMAMENTE ✦ PRÓXIMAMENTE ✦ PRÓXIMAMENTE ✦ PRÓXIMAMENTE ✦ PRÓXIMAMENTE ✦ PRÓXIMAMENTE</span></div>
+            <div class="tape tape-b" aria-hidden="true"><span>PRÓXIMAMENTE ✦ PRÓXIMAMENTE ✦ PRÓXIMAMENTE ✦ PRÓXIMAMENTE ✦ PRÓXIMAMENTE ✦ PRÓXIMAMENTE ✦ PRÓXIMAMENTE ✦ PRÓXIMAMENTE ✦ PRÓXIMAMENTE ✦ PRÓXIMAMENTE ✦ PRÓXIMAMENTE</span></div>
+            <p class="soon-big">Próximamente</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       02 · ILUSTRACIONES
+       El muro se arma `artworks`
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="section" id="ilustraciones">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-label">
+            <span class="num">02</span>
+            <svg class="star" aria-hidden="true"><use href="#ic-star"/></svg>
+            <span>Ilustraciones</span>
+          </div>
+          <h2 class="sec-title">Archivo de ilustraciones</h2>
+        </div>
+        <span class="sec-note">2021 — 2026 · Archivo</span>
+     <!-- ACLARACIÓN DE USO -->
+      <p class="mini-badge use-note">Descarga libre para uso personal ✦ No se permite el uso comercial ni la redistribución de mis obras (ni uso de ai sobre u/o para entrenar las mismas): el arte sigue siendo de mi autoría.</p>
+      <div class="masonry" id="gallery"></div>
+      </div>
+ 
+
+     
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       03 · ENLACES
+       La lista de redes se edita en `links`
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="section" id="enlaces">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-label">
+            <span class="num">03</span>
+            <svg class="star" aria-hidden="true"><use href="#ic-star"/></svg>
+            <span>Enlaces</span>
+          </div>
+          <h2 class="sec-title">Donde publico</h2>
+        </div>
+        <span class="sec-note">Arte, novela y código</span>
+      </div>
+
+      <div class="links-list" id="links-list"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <span>Ilustración, novela y desarrollo web © 2026</span>
+    <div class="footer-links">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#ilustraciones">Ilustraciones</a>
+      <a href="#enlaces">Enlaces</a>
+      <a href="#top">Volver arriba ↑</a>
+    </div>
   </div>
+</footer>
 
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visor de imágenes">
+  <div class="lb-top">
+    <span class="lb-count" id="lb-count">01 / 10</span>
+    <button class="lb-btn" id="lb-close" type="button" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-close"/></svg>
+    </button>
+  </div>
+  <button class="lb-nav prev" id="lb-prev" type="button" aria-label="Anterior">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-chev"/></svg>
+  </button>
+  <figure class="lb-stage">
+    <img id="lb-img" alt="">
+  </figure>
+  <button class="lb-nav next" id="lb-next" type="button" aria-label="Siguiente">
+    <svg viewBox="0 0 24 24" style="transform:rotate(180deg)" aria-hidden="true"><use href="#ic-chev"/></svg>
+  </button>
+  <div class="lb-bottom">
+    <div class="lb-info">
+      <span class="lb-idx" id="lb-idx">01</span>
+      <span class="lb-title" id="lb-title"></span>
+      <span class="lb-meta" id="lb-meta"></span>
+    </div>
+    <div class="lb-actions">
+      <button class="lb-dl ghost" id="lb-post" type="button" data-post="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-ext"/></svg>
+        <span>Ver publicación</span>
+      </button>
+      <a class="lb-dl" id="lb-dl" href="#" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-down"/></svg>
+        <span>Descargar</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL DE PUBLICACIÓN ================= -->
+<div class="post-modal" id="post-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pm-title">
+  <div class="pm-card">
+    <div class="pm-head">
+      <div>
+        <div class="pm-kicker">
+          <svg class="star" aria-hidden="true"><use href="#ic-star"/></svg>
+          <span>Publicado en</span>
+        </div>
+        <h3 class="pm-title" id="pm-title"></h3>
+      </div>
+      <button class="pm-close" id="pm-close" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-close"/></svg>
+      </button>
+    </div>
+    <div class="pm-links" id="pm-links"></div>
+    <p class="pm-note">Elegí una plataforma para ver la publicación original o el perfil.</p>
+  </div>
 </div>
 
 <script>
-const config = {
-  name: "Valentinhere1",
-  bio: "Web developer · Escritor · ArtWorks",
-  avatar: "https://github.com/Valentin-sbox.png",
-  links: [
-    { name: "Pixiv", url: "https://www.pixiv.net/en/users/91075371", icon: "pixiv" },
-    { name: "Instagram", url: "https://www.instagram.com/valentinhere1/", icon: "instagram" },
-    { name: "ArtStation", url: "https://valentinhere1.artstation.com", icon: "artstation" },
-    { name: "GitHub", url: "https://github.com/Valentin-sbox", icon: "github" },
-    { name: "Tapas", url: "https://tapas.io/valentinhere1", icon: "tapas" }
-  ],
-  projects: [
-    {
-      title: "La aventura antes del caos (novela)",
-      type: "Novela Web",
-      status: "Paused",
-      url: "https://tapas.io/series/La-Aventura-antes-del-caos/info",
-      desc: "En un universo creado por Origen, un dios omnipotente que anhelaba algo que nunca podría tener. Nuestra protagonista nace de ese anhelo en un mundo envuelto en caos..."
-    }
-  ]
-};
+/* ═══════════════════════════════════════════════════════════════════════
+    GUÍA RÁPIDA — TODO LO EDITABLE ESTÁ EN ESTE SCRIPT
 
-const i18n = {
-  es: {
-    "nav.inicio": "Inicio",
-    "nav.sobre": "Sobre mí",
-    "nav.redes": "Redes sociales",
-    "nav.proyectos": "Mis proyectos",
-    "nav.comunidad": "Comunidad",
-    "bio": "Web developer · Escritor · ArtWorks",
-    "section.sobre": "Sobre mí",
-    "sobre.texto": "Hago webs con PHP, JS y CSS. Cuando no estoy programando, escribo historias y dibujo lo que se me ocurre.",
-    "section.redes": "Redes sociales",
-    "discord.texto": "Unite a mi Discord",
-    "status.activo": "Activo",
-    "status.paused": "Pausado",
-    "status.finalizado": "Finalizado"
+   1) REDES de la sección "Donde publico" ..... buscá  ▼ ENLACES DE REDES
+   2) OBRAS (ilustraciones, portada y arte) ... buscá  ▼ OBRAS
+      · AGREGAR una obra: copiá la "PLANTILLA" que está al final de la lista.
+      · MARCAR COMO ORIGINAL: en `posts`, cada enlace lleva
+          original: true   → se muestra como "Publicación original"
+          original: false  → se muestra como "Perfil"
+        Cada obra puede tener hasta los enlaces que quieras (Pixiv, Tapas, X, etc.).
+   3) PROYECTOS (carrusel: novela + Krikuri) .. está en el HTML, buscá
+      "CARRUSEL DE PROYECTOS" y copiá un <article class="proj-slide">.
+   4) AVISO DE TAPAS .......................... está en el HTML, buscá "TAPAS CIERRA".
+   5) ACLARACIÓN DE USO DE LAS OBRAS ......... está en el HTML, buscá "ACLARACIÓN DE USO".
+   6) COLORES Y RADIOS ........................ arriba del <style>, en ":root".
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ▼▼▼ ENLACES DE REDES — editá nombre, URL, usuario y descripción ▼▼▼ */
+const links = [
+  {
+    name: 'ArtStation',
+    url: 'https://valentinhere1.artstation.com',
+    handle: 'valentinhere1.artstation.com',
+    desc: 'Arte seleccionado'
   },
-  en: {
-    "nav.inicio": "Home",
-    "nav.sobre": "About me",
-    "nav.redes": "Social media",
-    "nav.proyectos": "My projects",
-    "nav.comunidad": "Community",
-    "bio": "Web developer · Writer · ArtWorks",
-    "section.sobre": "About me",
-    "sobre.texto": "I build websites with PHP, JS and CSS. When I'm not coding, I write stories and draw whatever comes to mind.",
-    "section.redes": "Social media",
-    "discord.texto": "Join my Discord",
-    "status.activo": "Active",
-    "status.paused": "Paused",
-    "status.finalizado": "Finished"
+  {
+    name: 'Pixiv',
+    url: 'https://www.pixiv.net/en/users/91075371',
+    handle: 'pixiv.net/users/91075371',
+    desc: 'Ilustraciones y bocetos'
+  },
+  {
+    name: 'Instagram',
+    url: 'https://www.instagram.com/valentinhere1/',
+    handle: '@valentinhere1',
+    desc: 'Publicaciones ocasionales'
+  },
+  {
+    name: 'Tapas',
+    url: 'https://tapas.io/valentinhere1',
+    handle: 'tapas.io/valentinhere1',
+    desc: 'Novela y escritura'
+  },
+  {
+    name: 'GitHub',
+    url: 'https://github.com/Valentin-sbox',
+    handle: 'github.com/Valentin-sbox',
+    desc: 'Código y proyectos'
+  },
+  {
+    name: 'Discord',
+    url: 'https://discord.gg/zpsDCzq3h4',
+    handle: 'discord.gg/zpsDCzq3h4',
+    desc: 'Comunidad'
   }
-};
+];
 
-function detectLang() {
-  const saved = localStorage.getItem('lang');
-  if (saved) return saved;
-  const nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-  const langCode = nav.slice(0, 2);
-  const esLike = ['es', 'pt', 'gl', 'ca', 'it', 'fr', 'ro'];
-  if (esLike.includes(langCode)) return 'es';
-  return 'en';
+/* ▼▼▼ PERFILES QUE APARECEN EN EL MODAL "PUBLICADO EN" ▼▼▼
+   `original: false` = se muestra como "Perfil".
+   Si querés que un enlace sea el posteo original, copialo con `original: true`. */
+const PROFILE_ARTSTATION = { net: 'ArtStation', original: false, url: 'https://valentinhere1.artstation.com' };
+const PROFILE_INSTAGRAM = { net: 'Instagram', original: false, url: 'https://www.instagram.com/valentinhere1/' };
+
+/* Atajo para Pixiv: el número es el ID de la obra → pixivPost('123456789') */
+const pixivPost = (id) => ({ net: 'Pixiv', original: true, url: `https://www.pixiv.net/en/artworks/${id}` });
+
+/* ▼▼▼ OBRAS ▼▼▼
+   group: 'novela' → arte del proyecto novela (carrusel chico de arriba)
+          'ilustracion' → muro de ilustraciones
+   El orden de esta lista es el orden en que se ven. Las ilustraciones
+   están ordenadas por color (rosa, coral, lila, celeste, menta). */
+const artworks = [
+  /* --- NOVELA --- */
+  {
+    id: 'n1',
+    group: 'novela',
+    kind: 'cover',
+    src: 'imgs/portada.jpg',
+    dl: 'imgs/portada.jpg',
+    dlName: 'valentinhere1-portada-la-aventura-antes-del-caos.jpg',
+    w: 400, h: 600, format: 'JPG',
+    title: 'La Aventura antes del caos — Portada',
+    alt: 'Portada de la novela La Aventura antes del caos: una chica de pelo castaño frente a una criatura oscura y estrellada.',
+    posts: [
+      { net: 'Tapas', original: true, url: 'https://tapas.io/series/La-Aventura-antes-del-caos/info' },
+      PROFILE_ARTSTATION,
+      PROFILE_INSTAGRAM
+    ]
+  },
+  {
+    id: 'n2',
+    group: 'novela',
+    kind: 'concept',
+    src: 'imgs/121889673_p0_master1200.jpg',
+    dl: 'imgs/121889673_p0_master1200.jpg',
+    dlName: 'valentinhere1-regente.jpg',
+    w: 1200, h: 675, format: 'JPG',
+    title: 'Regente',
+    alt: 'Concepto para la novela: El regente del sector 23 donde se desarrolla la historia',
+    posts: [pixivPost('121889673'), PROFILE_ARTSTATION, PROFILE_INSTAGRAM]
+  },
+  {
+    id: 'n3',
+    group: 'novela',
+    kind: 'concept',
+    src: 'imgs/131233905_p0_master1200.jpg',
+    dl: 'imgs/131233905_p0_master1200.jpg',
+    dlName: 'valentinhere1-concept-el-dragon.jpg',
+    w: 1200, h: 634, format: 'JPG',
+    title: 'El dragón',
+    alt: 'Concepto para la novela: Lumia y "el dragon", Amigos eternos.',
+    posts: [pixivPost('131233905'), PROFILE_ARTSTATION, PROFILE_INSTAGRAM]
+  },
+  {
+    id: 'n4',
+    group: 'novela',
+    kind: 'concept',
+    src: 'imgs/123216573_p0_master1200.jpg',
+    dl: 'imgs/123216573_p0_master1200.jpg',
+    dlName: 'valentinhere1-concept-elf.jpg',
+    w: 845, h: 1200, format: 'JPG',
+    title: 'elf',
+    alt: 'Concepto para la novela: personaje de pelo castaño con orejas de elfo y vestido negro, sentada con una mano levantada sobre fondo rosa.',
+    posts: [pixivPost('123216573'), PROFILE_ARTSTATION, PROFILE_INSTAGRAM]
+  },
+  {
+    id: 'n5',
+    group: 'novela',
+    kind: 'concept',
+    src: 'imgs/148183985_p0_master1200.jpg',
+    dl: 'imgs/148183985_p0_master1200.jpg',
+    dlName: 'valentinhere1-elfa-durmiendo.jpg',
+    w: 960, h: 1200, format: 'JPG',
+    title: 'Elfa durmiendo',
+    alt: 'Concepto para la novela: Lumia y Amel "durmiendo"...',
+    posts: [pixivPost('148183985'), PROFILE_ARTSTATION, PROFILE_INSTAGRAM]
+  },
+
+  /* --- ILUSTRACIONES (ordenadas por color) --- */
+  {
+    id: 'i1',
+    group: 'ilustracion',
+    kind: 'ilu',
+    src: 'imgs/106845528_p0_master1200.jpg',
+    dl: 'imgs/106845528_p0_master1200.jpg',
+    dlName: 'valentinhere1-cambio.jpg',
+    w: 960, h: 1200, format: 'JPG',
+    title: 'cambio',
+    alt: 'Dos chicas sobre fondo rosa: una apunta con una pistola y la otra le ofrece una flor.',
+    posts: [pixivPost('106845528'), PROFILE_ARTSTATION, PROFILE_INSTAGRAM]
+  },
+  {
+    id: 'i2',
+    group: 'ilustracion',
+    kind: 'ilu',
+    src: 'imgs/108736359_p0_master1200.jpg',
+    dl: 'imgs/108736359_p0_master1200.jpg',
+    dlName: 'valentinhere1-Humm.jpg',
+    w: 960, h: 1200, format: 'JPG',
+    title: 'Humm!',
+    alt: 'Chica de pelo oscuro con vestido negro y camisa salmón sobre fondo rosa.',
+    posts: [pixivPost('108736359'), PROFILE_ARTSTATION, PROFILE_INSTAGRAM]
+  },
+  {
+    id: 'i3',
+    group: 'ilustracion',
+    kind: 'ilu',
+    src: 'imgs/112778973_p0_master1200.jpg',
+    dl: 'imgs/112778973_p0_master1200.jpg',
+    dlName: 'valentinhere1-gorra.jpg',
+    w: 960, h: 1200, format: 'JPG',
+    title: '😋/🤠',
+    alt: 'Chica con gorra blanca y remera lila haciendo un gesto de saludo.',
+    posts: [pixivPost('112778973'), PROFILE_ARTSTATION, PROFILE_INSTAGRAM]
+  },
+  {
+    id: 'i4',
+    group: 'ilustracion',
+    kind: 'ilu',
+    src: 'imgs/113067229_p0_master1200.jpg',
+    dl: 'imgs/113067229_p0_master1200.jpg',
+    dlName: 'valentinhere1-Azul.jpg',
+    w: 960, h: 1200, format: 'JPG',
+    title: 'Azul',
+    alt: 'Chica de pelo largo sentada en el piso con remera celeste y botas marrones.',
+    posts: [pixivPost('113067229'), PROFILE_ARTSTATION, PROFILE_INSTAGRAM]
+  },
+  {
+    id: 'i5',
+    group: 'ilustracion',
+    kind: 'ilu',
+    src: 'imgs/114756185_p0_master1200.jpg',
+    dl: 'imgs/114756185_p0_master1200.jpg',
+    dlName: 'valentinhere1-verde.jpg',
+    w: 960, h: 1200, format: 'JPG',
+    title: 'Verde',
+    alt: 'Chica de pelo lila en un cuarto con estantes, plantas colgantes y una taza con su nombre.',
+    posts: [pixivPost('114756185'), PROFILE_ARTSTATION, PROFILE_INSTAGRAM]
+  }
+
+  /* ── PLANTILLA: copiá el bloque de abajo para AGREGAR UNA OBRA NUEVA ──
+     (sacale las barras de comentario y pegalo antes de esta línea;
+      no olvides la coma después de la llave final "},")
+  {
+    id: 'nueva-1',                       // ID único, sin espacios
+    group: 'ilustracion',                // 'ilustracion' (muro) o 'novela' (proyecto)
+    kind: 'ilu',                         // 'ilu' | 'concept' | 'cover'
+    src: 'imgs/archivo.jpg',             // imagen que se muestra
+    dl: 'imgs/archivo.jpg',              // archivo que se descarga
+    dlName: 'valentinhere1-nombre.jpg',  // nombre del archivo al descargar
+    w: 960, h: 1200, format: 'JPG',      // tamaño real en píxeles
+    title: 'Título de la obra',
+    alt: 'Descripción de la imagen',
+    posts: [
+      { net: 'Pixiv', original: true, url: 'https://www.pixiv.net/en/artworks/ID' },
+      PROFILE_ARTSTATION,
+      PROFILE_INSTAGRAM
+    ]
+  },
+  */
+];
+
+const KIND_LABEL = { cover: 'Portada', concept: 'Concept art', ilu: 'Ilustración' };
+const postLabel = (p) => p.original ? 'Publicación original' : 'Perfil';
+
+function formatDims(n) {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 }
 
-let currentLang = detectLang();
-
-function applyLang(lang) {
-  currentLang = lang;
-  localStorage.setItem('lang', lang);
-  document.documentElement.lang = lang;
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (i18n[lang] && i18n[lang][key]) {
-      el.textContent = i18n[lang][key];
-    }
-  });
-  
-  const langBtn = document.getElementById('lang-btn');
-  if (langBtn) {
-    langBtn.textContent = lang === 'es' ? 'EN' : 'ES';
-  }
-
-  const mobileLangLabel = document.getElementById('mobile-lang-label');
-  if (mobileLangLabel) {
-    mobileLangLabel.textContent = `Idioma: ${lang === 'es' ? 'EN' : 'ES'}`;
-  }
-  
-  renderProjects();
+function artworkMeta(a) {
+  return `${formatDims(a.w)} × ${formatDims(a.h)} · ${a.format}`;
 }
 
-const ICON_CDN = "https://cdn.simpleicons.org/";
-
-function getIcon(name) {
-  if (name === "tapas") {
-    return `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.8L19.2 8 12 11.2 4.8 8 12 4.8zM4 9.6l7 3.1v6.9l-7-3.5V9.6zm16 6.5l-7 3.5v-6.9l7-3.1v6.5z"/></svg>`;
-  }
-  return `<img src="${ICON_CDN}${name}" alt="${name}" loading="lazy">`;
+function icon(id, cls) {
+  return `<svg class="${cls || ''}" aria-hidden="true"><use href="#${id}"/></svg>`;
 }
 
-const linksEl = document.getElementById('links');
-
-document.getElementById('name').textContent = config.name;
-document.getElementById('avatar').src = config.avatar;
-
-function renderLinks() {
-  linksEl.innerHTML = '';
-  config.links.forEach(link => {
-    const a = document.createElement('a');
-    a.className = 'link';
-    a.href = link.url;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.title = link.name;
-    a.innerHTML = `
-      <div class="link-icon">${getIcon(link.icon)}</div>
-      <div class="link-info">
-        <div class="link-title">${link.name}</div>
-        <div class="link-url">${link.url.replace(/^https?:\/\//, '')}</div>
-      </div>
-    `;
-    linksEl.appendChild(a);
-  });
-}
-
-const projectsGrid = document.getElementById('projects-grid');
-
-function renderProjects() {
-  projectsGrid.innerHTML = '';
-  config.projects.forEach(project => {
-    const statusKey = project.status.toLowerCase();
-    const statusText = i18n[currentLang][`status.${statusKey}`] || project.status;
-    const card = document.createElement('a');
-    card.className = 'project-card';
-    card.href = project.url;
-    card.target = '_blank';
-    card.rel = 'noopener noreferrer';
-    card.innerHTML = `
-      <div>
-        <div class="project-header">
-          <div class="project-title">${project.title}</div>
+/* =========================================================
+   RENDER
+   ========================================================= */
+function cardHTML(a, extraClass) {
+  return `
+    <figure class="card ${extraClass || ''}">
+      <div class="card-frame">
+        <button class="card-media" type="button" data-open="${a.id}" aria-label="Ampliar: ${a.title}">
+          <img src="${a.src}" alt="${a.alt}" width="${a.w}" height="${a.h}" loading="lazy" decoding="async">
+          <span class="card-zoom">${icon('ic-zoom')} Ampliar</span>
+        </button>
+        <div class="card-tools">
+          <button class="tool-btn" type="button" data-post="${a.id}" title="Ver publicación" aria-label="Ver publicación: ${a.title}">
+            ${icon('ic-ext')}
+          </button>
+          <a class="tool-btn" href="${a.dl}" download="${a.dlName}" title="Descargar imagen" aria-label="Descargar imagen: ${a.title}">
+            ${icon('ic-down')}
+          </a>
         </div>
-        <div class="project-desc">${project.desc}</div>
       </div>
-      <span class="project-tag ${statusKey}">${statusText}</span>
-    `;
-    projectsGrid.appendChild(card);
-  });
+    </figure>
+  `;
 }
 
-renderLinks();
-renderProjects();
+/* Muro de ilustraciones (el orden sale de la lista `artworks`) */
+const galleryEl = document.getElementById('gallery');
+function renderGallery() {
+  const items = artworks.filter(a => a.group === 'ilustracion');
+  galleryEl.innerHTML = items.map(a => cardHTML(a, 'reveal')).join('');
+}
 
-const mainContent = document.getElementById('main-content');
-const projectsContent = document.getElementById('projects-content');
+/* Novela: portada real + arte y conceptos */
+const novelCoverEl = document.getElementById('novel-cover');
+const novelStripEl = document.getElementById('novel-strip');
+function renderNovelCover() {
+  const cover = artworks.find(a => a.id === 'n1');
+  novelCoverEl.innerHTML = cardHTML(cover, 'novel-cover');
+}
+function renderNovelStrip() {
+  const items = artworks.filter(a => a.group === 'novela' && a.id !== 'n1');
+  novelStripEl.innerHTML = items.map(a => cardHTML(a, '')).join('');
+}
 
-function showSection(section) {
-  if (section === 'projects') {
-    mainContent.style.display = 'none';
-    projectsContent.style.display = 'flex';
-  } else {
-    mainContent.style.display = 'flex';
-    projectsContent.style.display = 'none';
+/* Enlaces */
+const linksEl = document.getElementById('links-list');
+function renderLinks() {
+  linksEl.innerHTML = links.map((l, i) => `
+    <a class="link-row reveal" href="${l.url}" target="_blank" rel="noopener noreferrer">
+      <span class="link-num">${String(i + 1).padStart(2, '0')}</span>
+      <span class="link-name">
+        <strong>${l.name}</strong>
+        <span class="link-desc">${l.desc}</span>
+      </span>
+      <span class="link-handle">${l.handle}</span>
+      <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-arrow"/></svg>
+    </a>
+  `).join('');
+}
+
+/* =========================================================
+   CARRUSELES (misma lógica para el de proyectos y el de la novela)
+   ========================================================= */
+function setupCarousel(track, prevBtn, nextBtn, step) {
+  function update() {
+    const max = track.scrollWidth - track.clientWidth;
+    prevBtn.disabled = track.scrollLeft <= 4;
+    nextBtn.disabled = track.scrollLeft >= max - 4;
   }
-
-  // Actualizar estado activo en botones desktop y mobile
-  document.querySelectorAll('[data-section]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.section === section);
-  });
+  let timer = null;
+  function go(dir) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollBy({ left: dir * step(), behavior: reduce ? 'auto' : 'smooth' });
+    clearTimeout(timer);
+    timer = setTimeout(update, reduce ? 30 : 550);
+  }
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  track.addEventListener('scroll', update, { passive: true });
+  track.addEventListener('scrollend', update);
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
 }
 
-// Eventos de navegación en Desktop y Mobile
-document.querySelectorAll('[data-section]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    showSection(btn.dataset.section);
-    moreMenu.classList.remove('active');
-    moreBtn.classList.remove('active');
-  });
-});
+/* =========================================================
+   LIGHTBOX
+   ========================================================= */
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lb-img');
+const lbCount = document.getElementById('lb-count');
+const lbIdx = document.getElementById('lb-idx');
+const lbTitle = document.getElementById('lb-title');
+const lbMeta = document.getElementById('lb-meta');
+const lbDl = document.getElementById('lb-dl');
+const lbPost = document.getElementById('lb-post');
+const lbClose = document.getElementById('lb-close');
 
-// Control del Menú Desplegable Flotante en Mobile
-const moreBtn = document.getElementById('more-btn');
-const moreMenu = document.getElementById('more-menu');
+let currentIndex = 0;
+let lastFocus = null;
 
-moreBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  moreMenu.classList.toggle('active');
-  moreBtn.classList.toggle('active');
-});
+function fillLightbox(index) {
+  currentIndex = (index + artworks.length) % artworks.length;
+  const a = artworks[currentIndex];
 
+  lbImg.classList.remove('ready');
+  lbImg.src = a.src;
+  lbImg.alt = a.alt;
+  if (lbImg.complete) requestAnimationFrame(() => lbImg.classList.add('ready'));
+  else lbImg.onload = () => lbImg.classList.add('ready');
+
+  lbCount.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(artworks.length).padStart(2, '0')}`;
+  lbIdx.textContent = String(currentIndex + 1).padStart(2, '0');
+  lbTitle.textContent = a.title;
+  lbMeta.textContent = `${KIND_LABEL[a.kind]} · ${artworkMeta(a)}`;
+  lbDl.href = a.dl;
+  lbDl.setAttribute('download', a.dlName);
+  lbPost.dataset.post = a.id;
+}
+
+function openLightbox(id) {
+  const i = artworks.findIndex(a => a.id === id);
+  if (i === -1) return;
+  lastFocus = document.activeElement;
+  fillLightbox(i);
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  lbClose.focus({ preventScroll: true });
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+  if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+  if (lightbox.contains(document.activeElement)) document.activeElement.blur();
+  lightbox.setAttribute('aria-hidden', 'true');
+}
+
+/* =========================================================
+   MODAL DE PUBLICACIÓN
+   ========================================================= */
+const postModal = document.getElementById('post-modal');
+const pmTitle = document.getElementById('pm-title');
+const pmLinks = document.getElementById('pm-links');
+const pmClose = document.getElementById('pm-close');
+
+let postArtworkId = null;
+let postLastFocus = null;
+
+function renderPostModal() {
+  const a = artworks.find(x => x.id === postArtworkId);
+  if (!a) return;
+  pmTitle.textContent = a.title;
+  pmLinks.innerHTML = a.posts.map(p => `
+    <a class="pm-link" href="${p.url}" target="_blank" rel="noopener noreferrer">
+      <span class="pm-net">${p.net}</span>
+      <span class="pm-label ${p.original ? 'orig' : ''}">${postLabel(p)}</span>
+      <svg class="pm-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-arrow"/></svg>
+    </a>
+  `).join('');
+}
+
+function openPostModal(id) {
+  postArtworkId = id;
+  postLastFocus = document.activeElement;
+  renderPostModal();
+  postModal.classList.add('open');
+  postModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  pmClose.focus({ preventScroll: true });
+}
+
+function closePostModal() {
+  postModal.classList.remove('open');
+  document.body.style.overflow = lightbox.classList.contains('open') ? 'hidden' : '';
+  if (postLastFocus && document.contains(postLastFocus)) postLastFocus.focus({ preventScroll: true });
+  if (postModal.contains(document.activeElement)) document.activeElement.blur();
+  postModal.setAttribute('aria-hidden', 'true');
+}
+
+/* =========================================================
+   EVENTOS
+   ========================================================= */
 document.addEventListener('click', (e) => {
-  if (!moreMenu.contains(e.target) && !moreBtn.contains(e.target)) {
-    moreMenu.classList.remove('active');
-    moreBtn.classList.remove('active');
+  const postBtn = e.target.closest('[data-post]');
+  if (postBtn) { openPostModal(postBtn.dataset.post); return; }
+
+  const opener = e.target.closest('[data-open]');
+  if (opener) { openLightbox(opener.dataset.open); return; }
+
+  if (postModal.classList.contains('open')) {
+    if (e.target === postModal || e.target.closest('#pm-close')) closePostModal();
+    return;
+  }
+
+  if (lightbox.classList.contains('open')) {
+    if (e.target === lightbox) closeLightbox();
+    else if (e.target.closest('#lb-prev')) fillLightbox(currentIndex - 1);
+    else if (e.target.closest('#lb-next')) fillLightbox(currentIndex + 1);
+    else if (e.target.closest('#lb-close')) closeLightbox();
   }
 });
 
-document.querySelector('.flag').addEventListener('click', function() {
-  this.classList.toggle('active');
+document.addEventListener('keydown', (e) => {
+  if (postModal.classList.contains('open')) {
+    if (e.key === 'Escape') closePostModal();
+    return;
+  }
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  else if (e.key === 'ArrowLeft') fillLightbox(currentIndex - 1);
+  else if (e.key === 'ArrowRight') fillLightbox(currentIndex + 1);
 });
 
-// Eventos de cambio de idioma (Desktop y Mobile)
-const toggleLang = () => {
-  const nextLang = currentLang === 'es' ? 'en' : 'es';
-  applyLang(nextLang);
-};
+/* Swipe en mobile (lightbox) */
+let touchX = null;
+lightbox.addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+lightbox.addEventListener('touchend', (e) => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 55) fillLightbox(currentIndex + (dx < 0 ? 1 : -1));
+  touchX = null;
+}, { passive: true });
 
-document.getElementById('lang-btn').addEventListener('click', toggleLang);
-document.getElementById('mobile-lang-btn').addEventListener('click', () => {
-  toggleLang();
-  moreMenu.classList.remove('active');
-  moreBtn.classList.remove('active');
-});
+/* =========================================================
+   REVEAL + INIT
+   ========================================================= */
+let revealObserver = null;
+function observeReveals() {
+  const els = document.querySelectorAll('.reveal:not(.in)');
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach(el => el.classList.add('in'));
+    return;
+  }
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  }
+  els.forEach(el => revealObserver.observe(el));
+}
 
-applyLang(currentLang);
+renderNovelCover();
+renderNovelStrip();
+renderGallery();
+renderLinks();
+
+const projTrackEl = document.getElementById('proj-track');
+setupCarousel(projTrackEl, document.getElementById('proj-prev'), document.getElementById('proj-next'), () => projTrackEl.clientWidth);
+setupCarousel(
+  novelStripEl,
+  document.getElementById('car-prev'),
+  document.getElementById('car-next'),
+  () => {
+    const card = novelStripEl.querySelector('.card');
+    if (!card) return novelStripEl.clientWidth;
+    const gap = parseFloat(getComputedStyle(novelStripEl).columnGap) || 0;
+    return card.getBoundingClientRect().width + gap;
+  }
+);
+
+document.documentElement.classList.add('reveal-ready');
+observeReveals();
 </script>
 
 </body>
