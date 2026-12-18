@@ -276,7 +276,6 @@ img { display: block; max-width: 100%; }
   text-transform: uppercase;
   color: var(--muted);
 }
-.sec-label .num { color: var(--accent); font-weight: 600; }
 .sec-label .star { color: var(--accent); width: 9px; height: 9px; }
 .sec-title {
   font-family: var(--serif);
@@ -630,12 +629,15 @@ img { display: block; max-width: 100%; }
 .links-list { border-top: 1px solid var(--line); }
 .link-row {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr) auto 34px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto 34px;
+   align-items: center;
   gap: clamp(12px, 2.4vw, 28px);
   padding: clamp(20px, 2.6vw, 30px) 4px;
   border-bottom: 1px solid var(--line);
   transition: background .3s, padding .35s var(--ease);
+}.link-handle {
+  justify-self: end;
+  text-align: right;
 }
 .link-row:hover, .link-row:focus-visible { background: rgba(21, 21, 23, .035); padding-left: 18px; padding-right: 12px; }
 
@@ -922,7 +924,7 @@ img { display: block; max-width: 100%; }
   .hero-meta { padding-left: 16px; }
   .novel-grid { grid-template-columns: 1fr; }
   .novel-cover { max-width: 420px; }
-  .link-row { grid-template-columns: 38px minmax(0, 1fr) 28px; }
+  .link-row { grid-template-columns: minmax(0, 1fr) 28px; }
   .link-handle { display: none; }
 }
 @media (max-width: 900px) {
@@ -1039,7 +1041,6 @@ img { display: block; max-width: 100%; }
     <div class="wrap">
       <div class="proj-bar reveal">
         <div class="sec-label">
-          <span class="num">01</span>
           <svg class="star" aria-hidden="true"><use href="#ic-star"/></svg>
           <span>Proyectos</span>
         </div>
@@ -1134,7 +1135,6 @@ img { display: block; max-width: 100%; }
       <div class="sec-head reveal">
         <div>
           <div class="sec-label">
-            <span class="num">02</span>
             <svg class="star" aria-hidden="true"><use href="#ic-star"/></svg>
             <span>Ilustraciones</span>
           </div>
@@ -1160,7 +1160,6 @@ img { display: block; max-width: 100%; }
       <div class="sec-head reveal">
         <div>
           <div class="sec-label">
-            <span class="num">03</span>
             <svg class="star" aria-hidden="true"><use href="#ic-star"/></svg>
             <span>Enlaces</span>
           </div>
@@ -1189,8 +1188,8 @@ img { display: block; max-width: 100%; }
 <!-- ================= LIGHTBOX ================= -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visor de imágenes">
   <div class="lb-top">
-    <span class="lb-count" id="lb-count">01 / 10</span>
-    <button class="lb-btn" id="lb-close" type="button" aria-label="Cerrar">
+<span class="lb-count" id="lb-count" hidden>01 / 10</span>
+     <button class="lb-btn" id="lb-close" type="button" aria-label="Cerrar">
       <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-close"/></svg>
     </button>
   </div>
@@ -1205,8 +1204,8 @@ img { display: block; max-width: 100%; }
   </button>
   <div class="lb-bottom">
     <div class="lb-info">
-      <span  id="lb-idx"></span>
-      <span class="lb-title" id="lb-title"></span>
+    <span id="lb-idx" hidden></span>
+       <span class="lb-title" id="lb-title"></span>
       <span class="lb-meta" id="lb-meta"></span>
     </div>
     <div class="lb-actions">
