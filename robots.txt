@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# Bloquear rastreadores de entrenamiento de modelos
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+Disallow: /
+
+# Permitir bots de búsqueda y lectura bajo demanda
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://valentinhere1.is-a.dev
